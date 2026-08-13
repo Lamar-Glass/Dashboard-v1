@@ -1,0 +1,446 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Modern admin canvas — cool neutrals, white surfaces. */
+  --color-canvas: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #f8fafc;
+  --color-ink: #0f172a;
+  --color-ink-soft: #5b6478;
+  --color-ink-faint: #94a3b8;
+  --color-rule: #e6e8ef;
+
+  /* Primary accent + semantic. */
+  --color-primary: #4f46e5;
+  --color-primary-strong: #4338ca;
+  --color-primary-soft: #eef2ff;
+  --color-success: #10b981;
+  --color-success-soft: #ecfdf5;
+  --color-danger: #ef4444;
+  --color-danger-soft: #fef2f2;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fffbeb;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  /* KPI chip accent colors (dark variants flip under .dark). */
+  --chip-revenue: #4f46e5;
+  --chip-transactions: #0284c7;
+  --chip-units: #059669;
+  --chip-avg: #b45309;
+  --chip-basket: #be185d;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Dark mode token overrides — every utility that references a --color-*
+   token (bg-canvas, text-ink, border-rule, …) adapts automatically. */
+.dark {
+  color-scheme: dark;
+  --color-canvas: #0b101c;
+  --color-surface: #121828;
+  --color-surface-2: #1a2236;
+  --color-ink: #eef2fb;
+  --color-ink-soft: #a3aec6;
+  --color-ink-faint: #65718d;
+  --color-rule: #26324e;
+  --color-primary: #818cf8;
+  --color-primary-strong: #a5b4fc;
+  --color-primary-soft: rgba(99, 102, 241, 0.18);
+  --color-success: #34d399;
+  --color-success-soft: rgba(16, 185, 129, 0.16);
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(239, 68, 68, 0.16);
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(245, 158, 11, 0.16);
+  --chip-revenue: #a5b4fc;
+  --chip-transactions: #38bdf8;
+  --chip-units: #34d399;
+  --chip-avg: #fbbf24;
+  --chip-basket: #f472b6;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-rule);
+  border: 3px solid var(--color-canvas);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-faint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Surfaces & controls                                                 */
+/* ------------------------------------------------------------------ */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.05);
+}
+
+/* Small icon chip used in stat cards and legends. */
+.icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  flex: none;
+}
+
+/* Trend badge: pill with an arrow + pct. */
+.trend-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.trend-badge.up {
+  color: #059669;
+  background: var(--color-success-soft);
+}
+.trend-badge.down {
+  color: #dc2626;
+  background: var(--color-danger-soft);
+}
+.trend-badge.flat {
+  color: var(--color-ink-soft);
+  background: var(--color-surface-2);
+}
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-rule);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-item:hover {
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+.nav-item[aria-current="true"] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-strong);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: var(--color-surface);
+  border-color: var(--color-rule);
+  color: var(--color-ink-soft);
+}
+.btn-ghost:hover:not(:disabled) {
+  color: var(--color-ink);
+  border-color: var(--color-ink-faint);
+}
+.btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Segmented control */
+.segment {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+}
+.segment button {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.segment button:hover {
+  color: var(--color-ink);
+}
+.segment button[aria-pressed="true"] {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1);
+}
+
+/* Inputs */
+.input {
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-surface);
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--color-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input::placeholder {
+  color: var(--color-ink-faint);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+/* Chips (multiselect) */
+.chip {
+  border-radius: 999px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-surface-2);
+  padding: 4px 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip:hover {
+  border-color: var(--color-ink-faint);
+  color: var(--color-ink);
+}
+.chip[aria-pressed="true"] {
+  background: var(--color-primary-soft);
+  border-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  color: var(--color-primary-strong);
+  font-weight: 600;
+}
+
+/* Live pulse dot */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  animation: pulse 2.4s infinite;
+}
+.live-dot.off {
+  background: var(--color-ink-faint);
+  animation: none;
+  box-shadow: none;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+/* Table */
+.ledger-rows thead th {
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-rule);
+}
+.ledger-rows tbody tr {
+  border-bottom: 1px solid var(--color-rule);
+}
+.ledger-rows tbody tr:last-child {
+  border-bottom: 0;
+}
+.ledger-rows tbody tr:hover {
+  background: var(--color-primary-soft);
+}
+
+/* Tooltip shell */
+.tip {
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+  padding: 10px 13px;
+  min-width: 150px;
+}
+
+/* Subtle entry animation */
+.reveal {
+  animation: rise 0.45s ease both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Liquid glass mode                                                    */
+/* ------------------------------------------------------------------ */
+
+html.glass body {
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(99, 102, 241, 0.32), transparent 60%),
+    radial-gradient(900px 480px at 108% 12%, rgba(139, 92, 246, 0.28), transparent 55%),
+    radial-gradient(1000px 620px at 55% 115%, rgba(14, 165, 233, 0.22), transparent 60%),
+    var(--color-canvas);
+  background-attachment: fixed;
+}
+html.dark.glass body {
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(99, 102, 241, 0.42), transparent 60%),
+    radial-gradient(900px 480px at 108% 12%, rgba(139, 92, 246, 0.36), transparent 55%),
+    radial-gradient(1000px 620px at 55% 115%, rgba(14, 165, 233, 0.28), transparent 60%),
+    var(--color-canvas);
+  background-attachment: fixed;
+}
+
+html.glass .card,
+html.glass .sidebar,
+html.glass .topbar,
+html.glass .input,
+html.glass .segment,
+html.glass .chip,
+html.glass .btn-ghost,
+html.glass .tip,
+html.glass .ledger-rows thead th {
+  background-color: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+}
+html.glass .card {
+  border-color: color-mix(in srgb, var(--color-rule) 85%, transparent);
+  box-shadow: 0 8px 32px rgba(16, 24, 40, 0.08);
+}
+html.glass .sidebar {
+  border-right-color: color-mix(in srgb, var(--color-rule) 85%, transparent);
+}
+html.glass .topbar {
+  background-color: color-mix(in srgb, var(--color-surface) 42%, transparent);
+}
+
+/* Smooth colour transitions when switching themes. */
+.card,
+.sidebar,
+.topbar,
+.input,
+.segment,
+.chip,
+.btn-ghost {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
